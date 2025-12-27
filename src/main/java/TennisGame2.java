@@ -38,34 +38,9 @@ public class TennisGame2 implements TennisGame
             return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
         }
 
-        if (player2Score > 0 && player2Score < 4 && player1Score ==0)
+        if (player2Score > 0 && player2Score < 4 && player1Score < 4)
         {
             return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
-        }
-        
-        if (player1Score > player2Score && player1Score < 4) // player one has more + middle player 1 less than 4,
-        {
-            if (player1Score ==2)
-                P1res="Thirty";
-            if (player1Score ==3)
-                P1res="Forty";
-            if (player2Score ==1)
-                P2res="Fifteen";
-            if (player2Score ==2)
-                P2res="Thirty";
-            score = P1res + "-" + P2res;
-        }
-        if (player2Score > player1Score && player2Score < 4) // player 2 has more + middle  but player 2 lass than 4
-        {
-            if (player2Score ==2)
-                P2res="Thirty";
-            if (player2Score ==3)
-                P2res="Forty";
-            if (player1Score ==1)
-                P1res="Fifteen";
-            if (player1Score ==2)
-                P1res="Thirty";
-            score = P1res + "-" + P2res;
         }
         
         if (player1Score > player2Score && player2Score >= 3) // End Game + player 1 more + player 2 score 3 or more
