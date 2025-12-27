@@ -1,76 +1,99 @@
 
 public class TennisGame1 implements TennisGame {
-    
-    private int m_score1 = 0;
-    private int m_score2 = 0;
-    private String player1Name;
-    private String player2Name;
+
+    private static final String[] POINT_SCORES = {"Love", "Fifteen", "Thirty", "Forty"};
+
+    private static final String DEUCE = "Deuce";
+    private static final int TIE_DEUCE_THRESHOLD = 3;
+
+    private static final int END_GAME_THRESHOLD = 4;
+
+    private int player1Score = 0;
+    private int player2Score = 0;
+
+    private final String player1Name;
+    private final String player2Name;
 
     public TennisGame1(String player1Name, String player2Name) {
         this.player1Name = player1Name;
         this.player2Name = player2Name;
     }
 
+    @Override
     public void wonPoint(String playerName) {
-        if (playerName == "player1")
-            m_score1 += 1;
+        /// TODO: check if the passed player name is not existed and throw + Adding tests
+
+        if (playerName.equals(player1Name))
+            player1Score += 1;
         else
-            m_score2 += 1;
+            player2Score += 1;
     }
 
+    private static void throwInvalidPlayerNameException() {
+        throw new RuntimeException("Invalid Player Name");
+    }
+
+    @Override
     public String getScore() {
-        String score = "";
-        int tempScore=0;
-        if (m_score1==m_score2)
-        {
-            switch (m_score1)
-            {
-                case 0:
-                        score = "Love-All";
-                    break;
-                case 1:
-                        score = "Fifteen-All";
-                    break;
-                case 2:
-                        score = "Thirty-All";
-                    break;
-                default:
-                        score = "Deuce";
-                    break;
-                
-            }
+        if (isTie())
+            return getTiedScore();
+
+        if (isEndGame())
+            return getEndGameScore();
+
+        return getMiddleGameScore();
+    }
+
+    private boolean isTie() {
+        return player1Score == player2Score;
+    }
+
+    private String getTiedScore() {
+        if (isTieDeuceThresholdReached())
+            return DEUCE;
+
+        return toTennisPointScore(player1Score) + "-All";
+    }
+
+    private boolean isTieDeuceThresholdReached() {
+        return player1Score >= TIE_DEUCE_THRESHOLD;
+    }
+
+    private boolean isEndGame() {
+        return isEndGameThresholdReached(player1Score) || isEndGameThresholdReached(player2Score);
+    }
+
+    private boolean isEndGameThresholdReached(int playerScore) {
+        return playerScore >= END_GAME_THRESHOLD;
+    }
+
+    private String getEndGameScore() {
+        int diff = player1Score - player2Score;
+
+        if (diff == 1)  return advantage(player1Name) ;
+        if (diff == -1) return advantage(player2Name);
+        if (diff >= 2)  return win(player1Name);
+        return win(player2Name);
+    }
+
+    private String advantage(String playerName) {
+        return "Advantage " + playerName;
+    }
+
+    private String win(String playerName) {
+        return "Win for " + playerName;
+    }
+
+    private String getMiddleGameScore() {
+        // we can here use string builder too
+        return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
+    }
+
+    private String toTennisPointScore(int playerScore) {
+        if (playerScore < 0 || playerScore >= POINT_SCORES.length) {
+            throw new IllegalArgumentException("Invalid point score: " + playerScore);
         }
-        else if (m_score1>=4 || m_score2>=4)
-        {
-            int minusResult = m_score1-m_score2;
-            if (minusResult==1) score ="Advantage player1";
-            else if (minusResult ==-1) score ="Advantage player2";
-            else if (minusResult>=2) score = "Win for player1";
-            else score ="Win for player2";
-        }
-        else
-        {
-            for (int i=1; i<3; i++)
-            {
-                if (i==1) tempScore = m_score1;
-                else { score+="-"; tempScore = m_score2;}
-                switch(tempScore)
-                {
-                    case 0:
-                        score+="Love";
-                        break;
-                    case 1:
-                        score+="Fifteen";
-                        break;
-                    case 2:
-                        score+="Thirty";
-                        break;
-                    case 3:
-                        score+="Forty";
-                        break;
-                }
-            }
-        }
-        return score;
+
+        return POINT_SCORES[playerScore];
     }
 }
