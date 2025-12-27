@@ -10,6 +10,9 @@ public class TennisGame1 implements TennisGame {
     private static final String ADVANTAGE_KEYWORD = "Advantage";
     private static final String ADVANTAGE_DELIMITER = " ";
 
+    private static final String WIN_KEYWORD = "Win for";
+    private static final String WIN_DELIMITER = " ";
+
     private int player1Score = 0;
     private int player2Score = 0;
     private final String player1Name;
@@ -68,7 +71,7 @@ public class TennisGame1 implements TennisGame {
 
         if (diff == 1) return ADVANTAGE_KEYWORD + ADVANTAGE_DELIMITER + "player1";
         if (diff == -1) return ADVANTAGE_KEYWORD + ADVANTAGE_DELIMITER + "player2";
-        return diff >= 2 ? "Win for player1" : "Win for player2";
+        return diff >= 2 ? WIN_KEYWORD + WIN_DELIMITER +  "player1" : WIN_KEYWORD + WIN_DELIMITER + "player2";
     }
 
     private String getMiddleGameScore() {
