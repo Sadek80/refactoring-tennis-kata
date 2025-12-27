@@ -53,15 +53,12 @@ public class TennisGame2 implements TennisGame
             return  "Advantage player2";
         }
         
-        if (player1Score >=4 && player2Score >=0 && (player1Score - player2Score)>=2)// End Game + diff more than 2 + win player 1
+        if (player1Score >=4 && player2Score >=0 && (player1Score - player2Score)>=2)
         {
-            score = "Win for player1";
+            return "Win for player1";
         }
-        if (player2Score >=4 && player1Score >=0 && (player2Score - player1Score)>=2)// End Game + diff more than 2 + win player 2
-        {
-            score = "Win for player2";
-        }
-        return score;
+
+        return  "Win for player2";
     }
 
     private boolean isTie() {
