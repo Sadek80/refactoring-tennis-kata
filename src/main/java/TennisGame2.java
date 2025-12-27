@@ -101,19 +101,19 @@ public class TennisGame2 implements TennisGame
         return score;
     }
     
-    public void increasePlayer1Score(){
-        player1Score++;
-    }
-    
-    public void increasePlayer2Score(){
-        player2Score++;
-    }
-
     @Override
     public void wonPoint(String player) {
         if (Objects.equals(player, "player1"))
             increasePlayer1Score();
         else
             increasePlayer2Score();
+    }
+
+    public void increasePlayer1Score(){
+        player1Score++;
+    }
+
+    public void increasePlayer2Score(){
+        player2Score++;
     }
 }
