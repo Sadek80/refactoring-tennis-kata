@@ -31,16 +31,10 @@ public class TennisGame2 implements TennisGame
             return score;
         }
 
-        if (player1Score > 0 && player1Score < 4 && player2Score < 4)
-        {
+        if (isMiddleGame()){
             return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
         }
 
-        if (player2Score > 0 && player2Score < 4 && player1Score < 4)
-        {
-            return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
-        }
-        
         if (player1Score > player2Score && player2Score >= 3 &&  (player1Score - player2Score) < 2)
         {
             return "Advantage player1";
@@ -57,6 +51,10 @@ public class TennisGame2 implements TennisGame
         }
 
         return  "Win for player2";
+    }
+
+    private boolean isMiddleGame() {
+        return player1Score < 4 && player2Score < 4;
     }
 
     private boolean isTie() {
