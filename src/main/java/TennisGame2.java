@@ -59,6 +59,7 @@ public class TennisGame2 implements TennisGame
     private String getEndGameScore() {
         int diff = player1Score - player2Score;
 
+        /// TODO: fix the static player names with the class player names variables, with fixing tests
         return switch (diff) {
             case 1  -> advantage("player1");
             case -1 -> advantage("player2");
