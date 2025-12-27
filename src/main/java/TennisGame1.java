@@ -1,8 +1,8 @@
 
 public class TennisGame1 implements TennisGame {
     
-    private int m_score1 = 0;
-    private int m_score2 = 0;
+    private int player1Score = 0;
+    private int player2Score = 0;
     private final String player1Name;
     private final String player2Name;
 
@@ -17,9 +17,9 @@ public class TennisGame1 implements TennisGame {
         }
 
         if (playerName.equals(player1Name))
-            m_score1 += 1;
+            player1Score += 1;
         else
-            m_score2 += 1;
+            player2Score += 1;
     }
 
     private static void throwInvalidPlayerNameException() {
@@ -37,11 +37,11 @@ public class TennisGame1 implements TennisGame {
     }
 
     private boolean isTie() {
-        return m_score1 == m_score2;
+        return player1Score == player2Score;
     }
 
     private String getTiedScore() {
-        return switch (m_score1) {
+        return switch (player1Score) {
             case 0 -> "Love-All";
             case 1 -> "Fifteen-All";
             case 2 -> "Thirty-All";
@@ -50,11 +50,11 @@ public class TennisGame1 implements TennisGame {
     }
 
     private boolean isEndGame() {
-        return m_score1 >= 4 || m_score2 >= 4;
+        return player1Score >= 4 || player2Score >= 4;
     }
 
     private String getEndGameScore() {
-        int diff = m_score1 - m_score2;
+        int diff = player1Score - player2Score;
 
         if (diff == 1) return "Advantage player1";
         if (diff == -1) return "Advantage player2";
@@ -63,7 +63,7 @@ public class TennisGame1 implements TennisGame {
 
     private String getMiddleGameScore() {
         // we can here use string builder too
-        return totMiddleGameTennisScore(m_score1) + "-" + totMiddleGameTennisScore(m_score2);
+        return totMiddleGameTennisScore(player1Score) + "-" + totMiddleGameTennisScore(player2Score);
     }
 
     private String totMiddleGameTennisScore(int playerScore) {
