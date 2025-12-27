@@ -1,10 +1,8 @@
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -62,20 +60,6 @@ public class TennisTest {
                 game.wonPoint("player2");
         }
         assertEquals(expectedScore, game.getScore());
-    }
-
-    @Test
-    public void wonPoint_whenInvalidPlayerName_shouldThrowRuntimeException() {
-        // Arrange
-        TennisGame game = new TennisGame1("player1", "player2");
-        String invalidPlayerName = "player3";
-
-        // Act + Assert
-        RuntimeException ex = assertThrows(
-                RuntimeException.class,
-                () -> game.wonPoint(invalidPlayerName)
-        );
-        assertEquals("Invalid Player Name", ex.getMessage());
     }
 
     @ParameterizedTest

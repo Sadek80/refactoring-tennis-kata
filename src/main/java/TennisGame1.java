@@ -21,9 +21,7 @@ public class TennisGame1 implements TennisGame {
 
     @Override
     public void wonPoint(String playerName) {
-        if (!playerName.equals(player1Name) && !playerName.equals(player2Name)){
-            throwInvalidPlayerNameException();
-        }
+        /// TODO: check if the passed player name is not existed and throw + Adding tests
 
         if (playerName.equals(player1Name))
             player1Score += 1;
@@ -72,6 +70,7 @@ public class TennisGame1 implements TennisGame {
     private String getEndGameScore() {
         int diff = player1Score - player2Score;
 
+        /// TODO: fix the static player names with the class player names variables, with fixing tests
         if (diff == 1)  return advantage("player1") ;
         if (diff == -1) return advantage("player2");
         if (diff >= 2)  return win("player1");
