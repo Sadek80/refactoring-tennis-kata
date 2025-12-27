@@ -101,24 +101,6 @@ public class TennisGame2 implements TennisGame
         return score;
     }
     
-    public void SetP1Score(int number){
-        
-        for (int i = 0; i < number; i++)
-        {
-            increasePlayer1Score();
-        }
-            
-    }
-    
-    public void SetP2Score(int number){
-        
-        for (int i = 0; i < number; i++)
-        {
-            increasePlayer2Score();
-        }
-
-    }
-    
     public void increasePlayer1Score(){
         player1Score++;
     }
