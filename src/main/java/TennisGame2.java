@@ -59,11 +59,10 @@ public class TennisGame2 implements TennisGame
     private String getEndGameScore() {
         int diff = player1Score - player2Score;
 
-        /// TODO: fix the static player names with the class player names variables, with fixing tests
         return switch (diff) {
-            case 1  -> advantage("player1");
-            case -1 -> advantage("player2");
-            default -> diff >= 2 ? win("player1") : win("player2");
+            case 1  -> advantage(player1Name);
+            case -1 -> advantage(player2Name);
+            default -> diff >= 2 ? win(player1Name) : win(player2Name);
         };
     }
 
@@ -77,8 +76,7 @@ public class TennisGame2 implements TennisGame
 
     @Override
     public void wonPoint(String player) {
-        /// TODO: check if the passed player name is not existed and throw + Adding tests
-        if (Objects.equals(player, "player1"))
+        if (Objects.equals(player, player1Name))
             increasePlayer1Score();
         else
             increasePlayer2Score();
