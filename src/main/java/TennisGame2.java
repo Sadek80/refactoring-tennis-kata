@@ -33,18 +33,11 @@ public class TennisGame2 implements TennisGame
             return score;
         }
 
-        if (player1Score > 0 && player2Score ==0) // middle + second player is zero
+        if (player1Score > 0 && player1Score < 4 && player2Score ==0)
         {
-            if (player1Score ==1)
-                P1res = "Fifteen";
-            if (player1Score ==2)
-                P1res = "Thirty";
-            if (player1Score ==3)
-                P1res = "Forty";
-            
-            P2res = "Love";
-            score = P1res + "-" + P2res;
+            return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
         }
+
         if (player2Score > 0 && player1Score ==0) // middle + player 1 zero
         {
             if (player2Score ==1)
@@ -58,7 +51,7 @@ public class TennisGame2 implements TennisGame
             score = P1res + "-" + P2res;
         }
         
-        if (player1Score > player2Score && player1Score < 4) // player one has more + middle but player 1 more than 1, and player 2 more than one,
+        if (player1Score > player2Score && player1Score < 4) // player one has more + middle player 1 less than 4,
         {
             if (player1Score ==2)
                 P1res="Thirty";
@@ -70,7 +63,7 @@ public class TennisGame2 implements TennisGame
                 P2res="Thirty";
             score = P1res + "-" + P2res;
         }
-        if (player2Score > player1Score && player2Score < 4) // player 2 has more + middle  but player 1 more than 1, and player 2 more than one
+        if (player2Score > player1Score && player2Score < 4) // player 2 has more + middle  but player 2 lass than 4
         {
             if (player2Score ==2)
                 P2res="Thirty";
