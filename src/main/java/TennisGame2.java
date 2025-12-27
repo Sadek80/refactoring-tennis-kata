@@ -2,6 +2,8 @@ import java.util.Objects;
 
 public class TennisGame2 implements TennisGame
 {
+    private final static int TIE_DEUCE_THRESHOLD = 3;
+
     public int player1Score = 0;
     public int player2Score = 0;
     
@@ -18,7 +20,11 @@ public class TennisGame2 implements TennisGame
     @Override
     public String getScore(){
         String score = "";
-        if (player1Score == player2Score && player1Score < 4) // tied and less threshold
+
+        if (player1Score == player2Score && player1Score >= TIE_DEUCE_THRESHOLD)
+            return "Deuce";
+
+        if (player1Score == player2Score) // tied and less threshold
         {
             if (player1Score ==0)
                 score = "Love";
@@ -28,8 +34,6 @@ public class TennisGame2 implements TennisGame
                 score = "Thirty";
             score += "-All";
         }
-        if (player1Score == player2Score && player1Score >=3) // tied and reach threshold
-            score = "Deuce";
 
         if (player1Score > 0 && player2Score ==0) // middle + second player is zero
         {
