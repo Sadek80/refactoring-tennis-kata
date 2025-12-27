@@ -70,11 +70,10 @@ public class TennisGame1 implements TennisGame {
     private String getEndGameScore() {
         int diff = player1Score - player2Score;
 
-        /// TODO: fix the static player names with the class player names variables, with fixing tests
-        if (diff == 1)  return advantage("player1") ;
-        if (diff == -1) return advantage("player2");
-        if (diff >= 2)  return win("player1");
-        return win("player2");
+        if (diff == 1)  return advantage(player1Name) ;
+        if (diff == -1) return advantage(player2Name);
+        if (diff >= 2)  return win(player1Name);
+        return win(player2Name);
     }
 
     private String advantage(String playerName) {
