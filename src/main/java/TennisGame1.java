@@ -73,12 +73,10 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String toTennisPointScore(int playerScore) {
-        return switch (playerScore) {
-            case 0 -> "Love";
-            case 1 -> "Fifteen";
-            case 2 -> "Thirty";
-            case 3 -> "Forty";
-            default -> throw new IllegalArgumentException("Invalid point score: " + playerScore);
-        };
+        if (playerScore < 0 || playerScore >= POINTS.length) {
+            throw new IllegalArgumentException("Invalid point score: " + playerScore);
+        }
+
+        return POINTS[playerScore];
     }
 }
