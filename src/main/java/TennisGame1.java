@@ -27,22 +27,13 @@ public class TennisGame1 implements TennisGame {
     }
 
     public String getScore() {
-        String score = "";
-        int tempScore=0;
-
         if (isTie())
-        {
-            score = getTiedScore();
-        }
-        else if (isEndGame())
-        {
-            score = getEndGameScore();
-        }
-        else
-        {
-            score = getMiddleGameScore();
-        }
-        return score;
+            return getTiedScore();
+
+        if (isEndGame())
+            return getEndGameScore();
+
+        return getMiddleGameScore();
     }
 
     private String getMiddleGameScore() {
