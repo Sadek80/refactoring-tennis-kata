@@ -8,6 +8,8 @@ public class TennisGame1 implements TennisGame {
     private static final String TIE_KEYWORD = "All";
     private static final String TIE_DELIMITER = "-";
 
+    private static final int END_GAME_THRESHOLD = 4;
+
     private static final String ADVANTAGE_KEYWORD = "Advantage";
     private static final String ADVANTAGE_DELIMITER = " ";
 
@@ -65,7 +67,11 @@ public class TennisGame1 implements TennisGame {
     }
 
     private boolean isEndGame() {
-        return player1Score >= 4 || player2Score >= 4;
+        return isEndGameThresholdReached(player1Score) || isEndGameThresholdReached(player2Score);
+    }
+
+    private boolean isEndGameThresholdReached(int player1Score) {
+        return player1Score >= END_GAME_THRESHOLD;
     }
 
     private String getEndGameScore() {
