@@ -35,24 +35,7 @@ public class TennisGame2 implements TennisGame
             return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
         }
 
-        int diff = player1Score - player2Score;
-
-        if (diff == 1)
-        {
-            return "Advantage player1";
-        }
-        
-        if (diff == -1)
-        {
-            return  "Advantage player2";
-        }
-        
-        if (diff >= 2)
-        {
-            return "Win for player1";
-        }
-
-        return  "Win for player2";
+        return getEndGameScore();
     }
 
     private boolean isMiddleGame() {
@@ -69,6 +52,16 @@ public class TennisGame2 implements TennisGame
         }
 
         return POINT_SCORES[playerScore];
+    }
+
+    private String getEndGameScore() {
+        int diff = player1Score - player2Score;
+
+        return switch (diff) {
+            case 1  -> "Advantage player1";
+            case -1 -> "Advantage player2";
+            default -> diff >= 2 ? "Win for player1" : "Win for player2";
+        };
     }
     
     @Override
