@@ -60,12 +60,16 @@ public class TennisGame2 implements TennisGame
         int diff = player1Score - player2Score;
 
         return switch (diff) {
-            case 1  -> "Advantage player1";
-            case -1 -> "Advantage player2";
+            case 1  -> advantage("player1");
+            case -1 -> advantage("player2");
             default -> diff >= 2 ? "Win for player1" : "Win for player2";
         };
     }
-    
+
+    private String advantage(String playerName) {
+        return "Advantage " + playerName;
+    }
+
     @Override
     public void wonPoint(String player) {
         /// TODO: check if the passed player name is not existed and throw + Adding tests
