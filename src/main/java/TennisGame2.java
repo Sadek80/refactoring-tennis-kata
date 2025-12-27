@@ -38,10 +38,6 @@ public class TennisGame2 implements TennisGame
         return getEndGameScore();
     }
 
-    private boolean isMiddleGame() {
-        return player1Score < 4 && player2Score < 4;
-    }
-
     private boolean isTie() {
         return player1Score == player2Score;
     }
@@ -52,6 +48,10 @@ public class TennisGame2 implements TennisGame
         }
 
         return POINT_SCORES[playerScore];
+    }
+
+    private boolean isMiddleGame() {
+        return player1Score < 4 && player2Score < 4;
     }
 
     private String getEndGameScore() {
