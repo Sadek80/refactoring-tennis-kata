@@ -9,8 +9,6 @@ public class TennisGame2 implements TennisGame
     public int player1Score = 0;
     public int player2Score = 0;
     
-    public String P1res = "";
-    public String P2res = "";
     private String player1Name;
     private String player2Name;
 
