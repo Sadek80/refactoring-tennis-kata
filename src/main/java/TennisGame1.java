@@ -56,7 +56,7 @@ public class TennisGame1 implements TennisGame {
 
     private String getTiedScore() {
         if (player1Score < 3) {
-            return POINT_SCORES[player1Score] + TIE_DELIMITER + TIE_KEYWORD;
+            return toTennisPointScore(player1Score) + TIE_DELIMITER + TIE_KEYWORD;
         }
 
         return DEUCE;
