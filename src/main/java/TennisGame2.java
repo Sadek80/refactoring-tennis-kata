@@ -33,7 +33,7 @@ public class TennisGame2 implements TennisGame
             return score;
         }
 
-        if (player1Score > 0 && player1Score < 4 && player2Score ==0)
+        if (player1Score > 0 && player1Score < 4 && player2Score < 4)
         {
             return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
         }
