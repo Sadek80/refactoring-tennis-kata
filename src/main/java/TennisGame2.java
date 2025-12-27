@@ -62,12 +62,16 @@ public class TennisGame2 implements TennisGame
         return switch (diff) {
             case 1  -> advantage("player1");
             case -1 -> advantage("player2");
-            default -> diff >= 2 ? "Win for player1" : "Win for player2";
+            default -> diff >= 2 ? win("player1") : win("player2");
         };
     }
 
     private String advantage(String playerName) {
         return "Advantage " + playerName;
+    }
+
+    private String win(String playerName) {
+        return "Win for " + playerName;
     }
 
     @Override
