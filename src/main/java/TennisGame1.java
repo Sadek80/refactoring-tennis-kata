@@ -11,6 +11,7 @@ public class TennisGame1 implements TennisGame {
         this.player2Name = player2Name;
     }
 
+    @Override
     public void wonPoint(String playerName) {
         if (!playerName.equals(player1Name) && !playerName.equals(player2Name)){
             throwInvalidPlayerNameException();
@@ -26,6 +27,7 @@ public class TennisGame1 implements TennisGame {
         throw new RuntimeException("Invalid Player Name");
     }
 
+    @Override
     public String getScore() {
         if (isTie())
             return getTiedScore();
