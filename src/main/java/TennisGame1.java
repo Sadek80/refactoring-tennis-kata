@@ -40,34 +40,24 @@ public class TennisGame1 implements TennisGame {
         }
         else
         {
-            score = getMiddleGameScore(score);
+            score = getMiddleGameScore();
         }
         return score;
     }
 
-    private String getMiddleGameScore(String score) {
-        int tempScore;
-        for (int i = 1; i<3; i++)
-        {
-            if (i==1) tempScore = m_score1;
-            else { score +="-"; tempScore = m_score2;}
-            switch(tempScore)
-            {
-                case 0:
-                    score +="Love";
-                    break;
-                case 1:
-                    score +="Fifteen";
-                    break;
-                case 2:
-                    score +="Thirty";
-                    break;
-                case 3:
-                    score +="Forty";
-                    break;
-            }
-        }
-        return score;
+    private String getMiddleGameScore() {
+        // we can here use string builder too
+        return totMiddleGameTennisScore(m_score1) + "-" + totMiddleGameTennisScore(m_score2);
+    }
+
+    private String totMiddleGameTennisScore(int playerScore) {
+        return switch (playerScore) {
+            case 0 -> "Love";
+            case 1 -> "Fifteen";
+            case 2 -> "Thirty";
+            case 3 -> "Forty";
+            default -> throw new IllegalArgumentException("Invalid middle-game score: " + playerScore);
+        };
     }
 
     private String getEndGameScore() {
