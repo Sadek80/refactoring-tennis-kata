@@ -5,8 +5,6 @@ public class TennisGame1 implements TennisGame {
 
     private static final String DEUCE = "Deuce";
     private static final int TIE_DEUCE_THRESHOLD = 3;
-    private static final String TIE_KEYWORD = "All";
-    private static final String TIE_DELIMITER = "-";
 
     private static final int END_GAME_THRESHOLD = 4;
 
@@ -56,7 +54,7 @@ public class TennisGame1 implements TennisGame {
         if (isTieDeuceThresholdReached())
             return DEUCE;
 
-        return toTennisPointScore(player1Score) + TIE_DELIMITER + TIE_KEYWORD;
+        return toTennisPointScore(player1Score) + "-All";
     }
 
     private boolean isTieDeuceThresholdReached() {
