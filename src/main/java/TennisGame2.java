@@ -23,7 +23,7 @@ public class TennisGame2 implements TennisGame
             return getTieScore();
 
         if (isMiddleGame())
-            return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
+            return getMiddleGameScore();
 
         return getEndGameScore();
     }
@@ -37,6 +37,10 @@ public class TennisGame2 implements TennisGame
             return "Deuce";
 
         return toTennisPointScore(player1Score) + "-All";
+    }
+
+    private String getMiddleGameScore() {
+        return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
     }
 
     private String toTennisPointScore(int playerScore) {
