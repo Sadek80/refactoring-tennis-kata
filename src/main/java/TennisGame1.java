@@ -1,7 +1,7 @@
 
 public class TennisGame1 implements TennisGame {
 
-    private static final String[] POINTS = {"Love", "Fifteen", "Thirty", "Forty"};
+    private static final String[] POINT_SCORES = {"Love", "Fifteen", "Thirty", "Forty"};
     private static final String DEUCE = "Deuce";
     private static final String TIE_KEYWORD = "All";
     private static final String TIE_DELIMITER = "-";
@@ -49,7 +49,7 @@ public class TennisGame1 implements TennisGame {
 
     private String getTiedScore() {
         if (player1Score < 3) {
-            return POINTS[player1Score] + TIE_DELIMITER + TIE_KEYWORD;
+            return POINT_SCORES[player1Score] + TIE_DELIMITER + TIE_KEYWORD;
         }
 
         return DEUCE;
@@ -73,10 +73,10 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String toTennisPointScore(int playerScore) {
-        if (playerScore < 0 || playerScore >= POINTS.length) {
+        if (playerScore < 0 || playerScore >= POINT_SCORES.length) {
             throw new IllegalArgumentException("Invalid point score: " + playerScore);
         }
 
-        return POINTS[playerScore];
+        return POINT_SCORES[playerScore];
     }
 }
