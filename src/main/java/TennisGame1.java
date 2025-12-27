@@ -12,10 +12,18 @@ public class TennisGame1 implements TennisGame {
     }
 
     public void wonPoint(String playerName) {
-        if (playerName == "player1")
+        if (!playerName.equals(player1Name) && !playerName.equals(player2Name)){
+            throwInvalidPlayerNameException();
+        }
+
+        if (playerName.equals(player1Name))
             m_score1 += 1;
         else
             m_score2 += 1;
+    }
+
+    private static void throwInvalidPlayerNameException() {
+        throw new RuntimeException("Invalid Player Name");
     }
 
     public String getScore() {
