@@ -59,11 +59,10 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String getTiedScore() {
-        if (player1Score < TIE_DEUCE_THRESHOLD) {
-            return toTennisPointScore(player1Score) + TIE_DELIMITER + TIE_KEYWORD;
-        }
+        if (player1Score >= TIE_DEUCE_THRESHOLD)
+            return DEUCE;
 
-        return DEUCE;
+        return toTennisPointScore(player1Score) + TIE_DELIMITER + TIE_KEYWORD;
     }
 
     private boolean isEndGame() {
