@@ -36,6 +36,31 @@ public class TennisGame1 implements TennisGame {
         return getMiddleGameScore();
     }
 
+    private boolean isTie() {
+        return m_score1 == m_score2;
+    }
+
+    private String getTiedScore() {
+        return switch (m_score1) {
+            case 0 -> "Love-All";
+            case 1 -> "Fifteen-All";
+            case 2 -> "Thirty-All";
+            default -> "Deuce";
+        };
+    }
+
+    private boolean isEndGame() {
+        return m_score1 >= 4 || m_score2 >= 4;
+    }
+
+    private String getEndGameScore() {
+        int diff = m_score1 - m_score2;
+
+        if (diff == 1) return "Advantage player1";
+        if (diff == -1) return "Advantage player2";
+        return diff >= 2 ? "Win for player1" : "Win for player2";
+    }
+
     private String getMiddleGameScore() {
         // we can here use string builder too
         return totMiddleGameTennisScore(m_score1) + "-" + totMiddleGameTennisScore(m_score2);
@@ -48,31 +73,6 @@ public class TennisGame1 implements TennisGame {
             case 2 -> "Thirty";
             case 3 -> "Forty";
             default -> throw new IllegalArgumentException("Invalid middle-game score: " + playerScore);
-        };
-    }
-
-    private String getEndGameScore() {
-        int diff = m_score1 - m_score2;
-
-        if (diff == 1) return "Advantage player1";
-        if (diff == -1) return "Advantage player2";
-        return diff >= 2 ? "Win for player1" : "Win for player2";
-    }
-
-    private boolean isEndGame() {
-        return m_score1 >= 4 || m_score2 >= 4;
-    }
-
-    private boolean isTie() {
-        return m_score1 == m_score2;
-    }
-
-    private String getTiedScore() {
-        return switch (m_score1) {
-            case 0 -> "Love-All";
-            case 1 -> "Fifteen-All";
-            case 2 -> "Thirty-All";
-            default -> "Deuce";
         };
     }
 }
