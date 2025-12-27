@@ -5,6 +5,7 @@ public class TennisGame2 implements TennisGame
     private static final String[] POINT_SCORES = {"Love", "Fifteen", "Thirty", "Forty"};
 
     private final static int TIE_DEUCE_THRESHOLD = 3;
+    private static final String DEUCE = "Deuce";
 
     public int player1Score = 0;
     public int player2Score = 0;
@@ -34,7 +35,7 @@ public class TennisGame2 implements TennisGame
 
     private String getTieScore() {
         if (player1Score >= TIE_DEUCE_THRESHOLD)
-            return "Deuce";
+            return DEUCE;
 
         return toTennisPointScore(player1Score) + "-All";
     }
