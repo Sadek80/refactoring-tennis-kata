@@ -2,8 +2,9 @@
 public class TennisGame1 implements TennisGame {
 
     private static final String[] POINT_SCORES = {"Love", "Fifteen", "Thirty", "Forty"};
-    private static final String DEUCE = "Deuce";
 
+    private static final String DEUCE = "Deuce";
+    private static final int TIE_DEUCE_THRESHOLD = 3;
     private static final String TIE_KEYWORD = "All";
     private static final String TIE_DELIMITER = "-";
 
@@ -15,6 +16,7 @@ public class TennisGame1 implements TennisGame {
 
     private int player1Score = 0;
     private int player2Score = 0;
+
     private final String player1Name;
     private final String player2Name;
 
@@ -55,7 +57,7 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String getTiedScore() {
-        if (player1Score < 3) {
+        if (player1Score < TIE_DEUCE_THRESHOLD) {
             return toTennisPointScore(player1Score) + TIE_DELIMITER + TIE_KEYWORD;
         }
 
