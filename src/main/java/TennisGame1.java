@@ -72,10 +72,18 @@ public class TennisGame1 implements TennisGame {
     private String getEndGameScore() {
         int diff = player1Score - player2Score;
 
-        if (diff == 1)  return "Advantage " + "player1";
-        if (diff == -1) return "Advantage " + "player2";
-        if (diff >= 2)  return "Win for " + "player1";
-        return "Win for " + "player2";
+        if (diff == 1)  return advantage("player1") ;
+        if (diff == -1) return advantage("player2");
+        if (diff >= 2)  return win("player1");
+        return win("player2");
+    }
+
+    private String advantage(String playerName) {
+        return "Advantage " + playerName;
+    }
+
+    private String win(String playerName) {
+        return "Win for " + playerName;
     }
 
     private String getMiddleGameScore() {
