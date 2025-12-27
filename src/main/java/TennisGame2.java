@@ -105,7 +105,7 @@ public class TennisGame2 implements TennisGame
         
         for (int i = 0; i < number; i++)
         {
-            P1Score();
+            increasePlayer1Score();
         }
             
     }
@@ -114,24 +114,24 @@ public class TennisGame2 implements TennisGame
         
         for (int i = 0; i < number; i++)
         {
-            P2Score();
+            increasePlayer2Score();
         }
-            
+
     }
     
-    public void P1Score(){
+    public void increasePlayer1Score(){
         player1Score++;
     }
     
-    public void P2Score(){
+    public void increasePlayer2Score(){
         player2Score++;
     }
 
     @Override
     public void wonPoint(String player) {
         if (Objects.equals(player, "player1"))
-            P1Score();
+            increasePlayer1Score();
         else
-            P2Score();
+            increasePlayer2Score();
     }
 }
