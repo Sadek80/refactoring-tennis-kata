@@ -43,14 +43,14 @@ public class TennisGame2 implements TennisGame
             return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
         }
         
-        if (player1Score > player2Score && player2Score >= 3) // End Game + player 1 more + player 2 score 3 or more
+        if (player1Score > player2Score && player2Score >= 3 &&  (player1Score - player2Score) < 2)
         {
-            score = "Advantage player1";
+            return "Advantage player1";
         }
         
-        if (player2Score > player1Score && player1Score >= 3) // End Game + player 2 more + player 1 score 3 or more
+        if (player2Score > player1Score && player1Score >= 3 && (player2Score - player1Score) < 2)
         {
-            score = "Advantage player2";
+            return  "Advantage player2";
         }
         
         if (player1Score >=4 && player2Score >=0 && (player1Score - player2Score)>=2)// End Game + diff more than 2 + win player 1
