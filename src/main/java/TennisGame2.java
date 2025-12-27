@@ -23,10 +23,10 @@ public class TennisGame2 implements TennisGame
     public String getScore(){
         String score = "";
 
-        if (player1Score == player2Score && player1Score >= TIE_DEUCE_THRESHOLD)
+        if (isTie() && player1Score >= TIE_DEUCE_THRESHOLD)
             return "Deuce";
 
-        if (player1Score == player2Score)
+        if (isTie())
         {
             score = toTennisPointScore(player1Score);
             score += "-All";
@@ -102,6 +102,10 @@ public class TennisGame2 implements TennisGame
             score = "Win for player2";
         }
         return score;
+    }
+
+    private boolean isTie() {
+        return player1Score == player2Score;
     }
 
     private String toTennisPointScore(int playerScore) {
