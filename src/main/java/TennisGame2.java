@@ -2,6 +2,8 @@ import java.util.Objects;
 
 public class TennisGame2 implements TennisGame
 {
+    private static final String[] POINT_SCORES = {"Love", "Fifteen", "Thirty", "Forty"};
+
     private final static int TIE_DEUCE_THRESHOLD = 3;
 
     public int player1Score = 0;
@@ -24,15 +26,11 @@ public class TennisGame2 implements TennisGame
         if (player1Score == player2Score && player1Score >= TIE_DEUCE_THRESHOLD)
             return "Deuce";
 
-        if (player1Score == player2Score) // tied and less threshold
+        if (player1Score == player2Score)
         {
-            if (player1Score ==0)
-                score = "Love";
-            if (player1Score ==1)
-                score = "Fifteen";
-            if (player1Score ==2)
-                score = "Thirty";
+            score = toTennisPointScore(player1Score);
             score += "-All";
+            return score;
         }
 
         if (player1Score > 0 && player2Score ==0) // middle + second player is zero
@@ -104,6 +102,14 @@ public class TennisGame2 implements TennisGame
             score = "Win for player2";
         }
         return score;
+    }
+
+    private String toTennisPointScore(int playerScore) {
+        if (playerScore < 0 || playerScore >= POINT_SCORES.length) {
+            throw new IllegalArgumentException("Invalid point score: " + playerScore);
+        }
+
+        return POINT_SCORES[playerScore];
     }
     
     @Override
