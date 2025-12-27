@@ -103,6 +103,7 @@ public class TennisGame2 implements TennisGame
     
     @Override
     public void wonPoint(String player) {
+        /// TODO: check if the passed player name is not existed and throw + Adding tests
         if (Objects.equals(player, "player1"))
             increasePlayer1Score();
         else
