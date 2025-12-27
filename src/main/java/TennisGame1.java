@@ -73,8 +73,8 @@ public class TennisGame1 implements TennisGame {
         return isEndGameThresholdReached(player1Score) || isEndGameThresholdReached(player2Score);
     }
 
-    private boolean isEndGameThresholdReached(int player1Score) {
-        return player1Score >= END_GAME_THRESHOLD;
+    private boolean isEndGameThresholdReached(int playerScore) {
+        return playerScore >= END_GAME_THRESHOLD;
     }
 
     private String getEndGameScore() {
