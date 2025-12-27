@@ -3,8 +3,12 @@ public class TennisGame1 implements TennisGame {
 
     private static final String[] POINT_SCORES = {"Love", "Fifteen", "Thirty", "Forty"};
     private static final String DEUCE = "Deuce";
+
     private static final String TIE_KEYWORD = "All";
     private static final String TIE_DELIMITER = "-";
+
+    private static final String ADVANTAGE_KEYWORD = "Advantage";
+    private static final String ADVANTAGE_DELIMITER = " ";
 
     private int player1Score = 0;
     private int player2Score = 0;
@@ -62,8 +66,8 @@ public class TennisGame1 implements TennisGame {
     private String getEndGameScore() {
         int diff = player1Score - player2Score;
 
-        if (diff == 1) return "Advantage player1";
-        if (diff == -1) return "Advantage player2";
+        if (diff == 1) return ADVANTAGE_KEYWORD + ADVANTAGE_DELIMITER + "player1";
+        if (diff == -1) return ADVANTAGE_KEYWORD + ADVANTAGE_DELIMITER + "player2";
         return diff >= 2 ? "Win for player1" : "Win for player2";
     }
 
