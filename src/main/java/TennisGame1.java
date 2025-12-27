@@ -1,6 +1,6 @@
 
 public class TennisGame1 implements TennisGame {
-    
+
     private int player1Score = 0;
     private int player2Score = 0;
     private final String player1Name;
@@ -65,16 +65,16 @@ public class TennisGame1 implements TennisGame {
 
     private String getMiddleGameScore() {
         // we can here use string builder too
-        return totMiddleGameTennisScore(player1Score) + "-" + totMiddleGameTennisScore(player2Score);
+        return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
     }
 
-    private String totMiddleGameTennisScore(int playerScore) {
+    private String toTennisPointScore(int playerScore) {
         return switch (playerScore) {
             case 0 -> "Love";
             case 1 -> "Fifteen";
             case 2 -> "Thirty";
             case 3 -> "Forty";
-            default -> throw new IllegalArgumentException("Invalid middle-game score: " + playerScore);
+            default -> throw new IllegalArgumentException("Invalid point score: " + playerScore);
         };
     }
 }
