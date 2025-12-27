@@ -19,23 +19,24 @@ public class TennisGame2 implements TennisGame
 
     @Override
     public String getScore(){
-        if (isTie() && player1Score >= TIE_DEUCE_THRESHOLD)
-            return "Deuce";
-
         if (isTie())
-        {
-            return toTennisPointScore(player1Score) + "-All";
-        }
+            return getTieScore();
 
-        if (isMiddleGame()){
+        if (isMiddleGame())
             return toTennisPointScore(player1Score) + "-" + toTennisPointScore(player2Score);
-        }
 
         return getEndGameScore();
     }
 
     private boolean isTie() {
         return player1Score == player2Score;
+    }
+
+    private String getTieScore() {
+        if (player1Score >= TIE_DEUCE_THRESHOLD)
+            return "Deuce";
+
+        return toTennisPointScore(player1Score) + "-All";
     }
 
     private String toTennisPointScore(int playerScore) {
