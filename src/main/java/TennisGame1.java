@@ -2,6 +2,9 @@
 public class TennisGame1 implements TennisGame {
 
     private static final String[] POINTS = {"Love", "Fifteen", "Thirty", "Forty"};
+    private static final String DEUCE = "Deuce";
+    private static final String TIE_KEYWORD = "All";
+    private static final String TIE_DELIMITER = "-";
 
     private int player1Score = 0;
     private int player2Score = 0;
@@ -46,10 +49,10 @@ public class TennisGame1 implements TennisGame {
 
     private String getTiedScore() {
         if (player1Score < 3) {
-            return POINTS[player1Score] + "-All";
+            return POINTS[player1Score] + TIE_DELIMITER + TIE_KEYWORD;
         }
 
-        return "Deuce";
+        return DEUCE;
     }
 
     private boolean isEndGame() {
